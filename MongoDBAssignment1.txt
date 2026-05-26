@@ -1,0 +1,266 @@
+use CRUD_DATABASE
+switched to db CRUD_DATABASE
+db["users"].find()
+ 
+;
+db.users.insertMany([
+{
+name:"Laxmi",
+age:12,
+email:"l@gmail.com",
+country:"India"
+},
+{
+name:"Laksh",
+age:300,
+email:"lk@gmail.com",
+country:"USA"
+},
+{
+name:"Ash",
+age:28,
+email:"Ash@gmail.com",
+country:"USA"
+},
+{
+name:"Omiiii",
+age:35,
+email:"om@gmail.com",
+country:"Canada"
+},
+{
+name:"disha",
+age:22,
+email:"d@gmail.com",
+country:"India"
+}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a15d3f964a7b6d80de2461d'),
+    '1': ObjectId('6a15d3f964a7b6d80de2461e'),
+    '2': ObjectId('6a15d3f964a7b6d80de2461f'),
+    '3': ObjectId('6a15d3f964a7b6d80de24620'),
+    '4': ObjectId('6a15d3f964a7b6d80de24621')
+  }
+}
+db["users"].find()
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461d'),
+  name: 'Laxmi',
+  age: 12,
+  email: 'l@gmail.com',
+  country: 'India'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461e'),
+  name: 'Laksh',
+  age: 300,
+  email: 'lk@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461f'),
+  name: 'Ash',
+  age: 28,
+  email: 'Ash@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24620'),
+  name: 'Omiiii',
+  age: 35,
+  email: 'om@gmail.com',
+  country: 'Canada'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24621'),
+  name: 'disha',
+  age: 22,
+  email: 'd@gmail.com',
+  country: 'India'
+}
+db.users.find({
+age:{$gte:25,$lte:35}
+})
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461f'),
+  name: 'Ash',
+  age: 28,
+  email: 'Ash@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24620'),
+  name: 'Omiiii',
+  age: 35,
+  email: 'om@gmail.com',
+  country: 'Canada'
+}
+db.users.find({
+country:"India"
+})
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461d'),
+  name: 'Laxmi',
+  age: 12,
+  email: 'l@gmail.com',
+  country: 'India'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24621'),
+  name: 'disha',
+  age: 22,
+  email: 'd@gmail.com',
+  country: 'India'
+}
+db.users.updateOne(
+{name:"Laxmi"},
+{$set:{email:"l_new@gmail.com"}}
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.users.find()
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461d'),
+  name: 'Laxmi',
+  age: 12,
+  email: 'l_new@gmail.com',
+  country: 'India'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461e'),
+  name: 'Laksh',
+  age: 300,
+  email: 'lk@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461f'),
+  name: 'Ash',
+  age: 28,
+  email: 'Ash@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24620'),
+  name: 'Omiiii',
+  age: 35,
+  email: 'om@gmail.com',
+  country: 'Canada'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24621'),
+  name: 'disha',
+  age: 22,
+  email: 'd@gmail.com',
+  country: 'India'
+}
+db.users.updateMany(
+{age:{$gt:30}},
+{$inc:{age:1}}
+)
+
+db.users.deleteOne({
+name:"Laksh"
+})
+
+db.users.deleteMany({
+age:{$lt:25}
+})
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+db.users.find()
+{
+  _id: ObjectId('6a15d3f964a7b6d80de2461f'),
+  name: 'Ash',
+  age: 28,
+  email: 'Ash@gmail.com',
+  country: 'USA'
+}
+{
+  _id: ObjectId('6a15d3f964a7b6d80de24620'),
+  name: 'Omiiii',
+  age: 36,
+  email: 'om@gmail.com',
+  country: 'Canada'
+}
+
+use Product_DB
+
+db.createCollection("products")
+
+db.products.insertMany([
+{
+name:"Laptop",
+category:"Electronics",
+price:50000,
+quantity:10
+},
+{
+name:"Mouse",
+category:"Electronics",
+price:800,
+quantity:50
+},
+{
+name:"Shoes",
+category:"Fashion",
+price:2500,
+quantity:20
+},
+{
+name:"Watch",
+category:"Accessories",
+price:3000,
+quantity:15
+},
+{
+name:"Phone",
+category:"Electronics",
+price:20000,
+quantity:5
+}
+])
+
+db.products.find().pretty()
+
+db.products.find({
+price:{$gte:2000,$lte:50000}
+}).pretty()
+
+db.products.find({
+category:"Electronics"
+}).pretty()
+
+db.products.updateOne(
+{name:"Laptop"},
+{$set:{price:55000}}
+)
+
+db.products.updateMany(
+{quantity:{$gt:0}},
+{$inc:{quantity:-1}}
+)
+
+db.products.deleteOne({
+name:"Mouse"}
+)
+
+db.products.deleteMany({
+quantity:0
+})
+
+db.products.find()
+switched to db Product_DB
+Product_DB
+
+
